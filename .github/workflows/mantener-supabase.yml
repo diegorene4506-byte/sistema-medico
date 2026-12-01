@@ -1,0 +1,19 @@
+# Mantiene activo el proyecto de Supabase (el plan gratis se pausa tras 7 días sin uso).
+# Cada 3 días hace una consulta mínima a la tabla de perfiles. No lee ni envía
+# datos de pacientes (esos nunca están en Supabase). Si falla, GitHub avisa por correo.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: '17 15 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar Supabase
+        run: |
+          curl -sSf "https://dzpkdwsfrvecusvblibg.supabase.co/rest/v1/perfiles?select=id&limit=1" \
+            -H "apikey: sb_publishable_6nJauQp0ELXtBRzvQgOUjQ_mOBcT329" \
+            -o /dev/null -w "Supabase respondió %{http_code}\n"
