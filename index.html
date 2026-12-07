@@ -155,7 +155,7 @@ b,strong{color:var(--text);font-weight:600}
 .mc-l{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--text2);margin-bottom:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase}
 .mc-l::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0}
 .mc.bl .mc-l::before{background:var(--brand)}.mc.gr .mc-l::before{background:var(--green)}.mc.rd .mc-l::before{background:var(--red)}.mc.am .mc-l::before{background:var(--amber)}
-.mc-v{font-size:30px;font-weight:400;letter-spacing:-.045em;line-height:1;color:var(--stat)}
+.mc-v{font-size:clamp(22px,2.3vw,30px);font-weight:400;letter-spacing:-.045em;line-height:1;color:var(--stat)}
 .mc-s{font-size:12px;color:var(--text3);margin-top:6px}
 .mc.gr .mc-v{color:var(--green)}.mc.rd .mc-v{color:var(--red)}.mc.am .mc-v{color:var(--amber)}
 .card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:16px}
@@ -236,6 +236,46 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .calc-res.m .calc-res-v{color:var(--stat)}.calc-res.a .calc-res-v{color:var(--green)}
 .sec-l{font-size:10.5px;font-weight:500;color:var(--text3);letter-spacing:.15em;margin-bottom:12px;text-transform:uppercase}
 .empty{text-align:center;padding:40px 16px;color:var(--text3);font-size:13.5px}
+/* Cobranza */
+.alerta{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber);border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:18px;cursor:pointer;font-size:13.5px}
+.alerta b{font-weight:600}
+.cobro-row{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--border)}
+.cobro-t{color:var(--text);font-weight:500;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cobro-s{font-size:12px;color:var(--text3)}
+.cobro-m{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.cobro-row{grid-template-columns:1fr auto}}
+/* Bono brokers */
+.esc-row{display:grid;grid-template-columns:auto 90px auto 1fr auto;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--text2)}
+.esc-row input{padding:6px 10px}
+.bono-t{width:100%}
+.bono-t td,.bono-t th{white-space:nowrap}
+.bono-prox{font-size:11.5px;color:var(--text3)}
+@media(max-width:600px){.esc-row{grid-template-columns:auto 70px auto 1fr auto}}
+/* Estadísticas */
+.est-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.est-head select{width:auto;min-width:110px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text2);margin:-6px 0 14px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:20px;border-bottom:1px solid var(--border2);background-image:linear-gradient(to bottom,var(--border) 1px,transparent 1px);background-size:100% 25%;background-position:0 20px;background-repeat:repeat-y}
+.chart .col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;cursor:pointer;border-radius:6px 6px 0 0;transition:background .15s}
+.chart .col:hover,.chart .col.sel{background:var(--bg2)}
+.chart .col.cv{flex-direction:column;align-items:center;justify-content:flex-end}
+.chart .b{flex:1;max-width:16px;border-radius:4px 4px 0 0;transition:height .4s ease}
+.b.ing{background:var(--brand)}.b.gst{background:var(--red);opacity:.7}
+.stk{width:62%;max-width:26px;display:flex;flex-direction:column;border-radius:4px 4px 0 0;overflow:hidden;transition:height .4s ease}
+.stk .s{min-height:0}.s.real{background:var(--brand)}.s.prog{background:var(--brand-soft)}
+.cv .v{font-size:11px;color:var(--text2);font-weight:600;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.chart-x{display:flex;gap:6px;margin-top:6px}
+.chart-x span{flex:1;text-align:center;font-size:11px;color:var(--text3)}
+.chart-x span.hoy{color:var(--text);font-weight:600}
+.chart-det{margin-top:14px;padding:10px 12px;background:var(--bg2);border-radius:var(--radius);font-size:13px;color:var(--text2);line-height:1.6}
+.chart-det b{color:var(--text);font-weight:600}
+.hb{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;font-size:13px;margin-bottom:12px}
+.hb .hb-t{grid-column:1/-1}
+.hb-l{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-t{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.hb-t b{display:block;height:100%;background:var(--brand);border-radius:4px}
+.hb-v{color:var(--text2);font-variant-numeric:tabular-nums;text-align:right}
 .chk{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text2);margin:14px 0 4px;font-weight:500;cursor:pointer}
 .chk input{width:16px;height:16px;accent-color:var(--brand)}
 
@@ -457,7 +497,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       <div class="nb" onclick="ir(this,'cirugias','Cirugías')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M4 6l4-4 4 4"/><circle cx="8" cy="10" r="2"/></svg>Cirugías</div>
       <div class="ng">FINANZAS</div>
       <div class="nb" onclick="ir(this,'calculadora','Calculadora')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M5 5h2M9 5h2M5 8h2M9 8h2M5 11h2M9 11h2"/></svg>Calculadora</div>
-      <div class="nb" onclick="ir(this,'honorarios','Honorarios')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M6 7h3a1 1 0 010 2H6"/></svg>Honorarios</div>
+      <div class="nb" onclick="ir(this,'honorarios','Honorarios')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M6 7h3a1 1 0 010 2H6"/></svg>Honorarios<span class="nbadge" id="badge-cobros" style="display:none" title="Cobros vencidos">0</span></div>
+      <div class="nb" onclick="ir(this,'estadisticas','Estadísticas')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13V8M7 13V4M11 13V9M2 14.5h12"/></svg>Estadísticas</div>
       <div class="nb" onclick="ir(this,'aseguradoras','Aseguradoras')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l5 2v4c0 3-2.5 5.5-5 6-2.5-.5-5-3-5-6V4z"/></svg>Aseguradoras</div>
       <div class="ng">NEGOCIO</div>
       <div class="nb" onclick="ir(this,'brokers','Brokers y grupos')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><path d="M6 7.2l4-2.4M6 8.8l4 2.4"/></svg>Brokers y grupos</div>
@@ -499,6 +540,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           <div class="mc am"><div class="mc-l">Brokers</div><div class="mc-v" id="kpi-brk">0</div><div class="mc-s">activos</div></div>
           <div class="mc"><div class="mc-l">Tareas</div><div class="mc-v" id="kpi-tar">0</div><div class="mc-s">pendientes</div></div>
         </div>
+        <div id="alerta-cobro"></div>
         <div class="card"><div class="ct">Tareas pendientes<span class="ct-act" onclick="navTo('tareas','Tareas')">Ver todas</span></div><div id="tareas-inicio-list"><div class="empty">Sin tareas pendientes</div></div></div>
       </div>
 
@@ -583,9 +625,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <div class="fg"><label>Hospital</label><input id="cir-hosp" placeholder="Hospital o clínica"></div>
               <div class="fg"><label>Aseguradora</label><select id="cir-seg"><option>Particular</option><option>AXA</option><option>GNP</option><option>IMSS</option><option>ISSSTE</option><option>MAPFRE</option></select></div>
               <div class="fg"><label>Estado</label><select id="cir-est"><option>Confirmada</option><option>En gestión</option><option>Pendiente</option></select></div>
+              <div class="fg"><label>Broker que la envía</label><select id="cir-brk"><option value="">Directo (sin broker)</option></select></div>
             </div>
             <div class="fg"><label>Notas</label><input id="cir-notas" placeholder="Observaciones..."></div>
-            <button class="btn bp" onclick="guardarCirugia()">Guardar cirugía</button>
+            <label class="chk"><input type="checkbox" id="cir-seg-post" checked> Crear revisiones postoperatorias en Tareas (<span id="seg-post-desc">1 semana, 6 semanas, 3 meses</span>)</label>
+            <button class="btn bp" style="margin-top:10px" onclick="guardarCirugia()">Guardar cirugía</button>
           </div>
         </div>
         <div id="sci3" class="sp"><div id="lista-cirug-hist"><div style="font-size:12px;color:var(--text3);text-align:center;padding:32px">Sin historial</div></div></div>
@@ -611,8 +655,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           <div class="card">
             <div class="ct">Desglose real de cirugía</div>
             <div class="fg"><label>Referencia</label><input id="cir-nombre" placeholder="Ej. Artrodesis — Luis Fuentes"></div>
-            <div class="g2"><div class="fg"><label>Ingreso cobrado ($)</label><input type="number" id="cir-ingreso" placeholder="0.00" oninput="calcCir()"></div><div class="fg"><label>Fecha de cobro</label><input type="date" id="cir-fecha-cobro"></div></div>
-            <div class="fg"><label>Forma de pago</label><select id="cir-forma"><option>Transferencia</option><option>Aseguradora</option><option>Efectivo</option><option>Tarjeta</option></select></div>
+            <div class="g2"><div class="fg"><label>Honorario ($)</label><input type="number" id="cir-ingreso" placeholder="0.00" oninput="calcCir()"></div><div class="fg"><label>Fecha</label><input type="date" id="cir-fecha-cobro"></div></div>
+            <div class="g2"><div class="fg"><label>Forma de pago</label><select id="cir-forma"><option>Transferencia</option><option>Aseguradora</option><option>Efectivo</option><option>Tarjeta</option></select></div><div class="fg"><label>Estado del pago</label><select id="cir-estado"><option>Cobrado</option><option>Por cobrar</option></select></div></div>
             <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px;margin-bottom:10px">
               <div class="sec-l">Acreedores / egresos</div>
               <div id="egr-list"></div>
@@ -631,26 +675,49 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
             </div>
           </div>
         </div>
+        <div class="card" id="bono-card">
+          <div class="ct">Bono a brokers por volumen<span style="font-size:12px;color:var(--text3);font-weight:400;letter-spacing:0">Cuenta las cirugías de cada broker</span></div>
+          <div class="g3">
+            <div class="fg"><label>Periodo</label><select id="bono-per" onchange="cambioBono()"><option value="mes">Por mes</option><option value="anio">Por año</option></select></div>
+            <div class="fg" id="bono-mes-w"><label>Mes</label><input type="month" id="bono-mes" onchange="renderBono()"></div>
+            <div class="fg" id="bono-anio-w" style="display:none"><label>Año</label><select id="bono-anio" onchange="renderBono()"></select></div>
+            <div class="fg"><label>Tipo de bono</label><select id="bono-tipo" onchange="cambioBono()"><option value="monto">Monto fijo por cirugía</option><option value="pct">% del valor de la cirugía</option></select></div>
+            <div class="fg" id="bono-valor-w" style="display:none"><label>Valor promedio por cirugía ($)</label><input type="number" id="bono-valor" min="0" oninput="cambioBono()"></div>
+          </div>
+          <div class="sec-l">Escalones <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--text3)">· al llegar a un escalón, ese bono aplica a todas las cirugías del periodo</span></div>
+          <div id="bono-esc"></div>
+          <button class="btn bo" style="font-size:12px;padding:4px 12px;margin-bottom:12px" onclick="addEscalon()">+ Escalón</button>
+          <label class="chk"><input type="checkbox" id="bono-solo-real" checked onchange="cambioBono()"> Contar solo cirugías ya realizadas</label>
+          <div id="bono-res" style="margin-top:14px"></div>
+        </div>
       </div>
 
       <!-- HONORARIOS -->
       <div id="page-honorarios" class="page">
         <div class="tabs"><button class="tab on" onclick="st(this,'sh1')">Resumen</button><button class="tab" onclick="st(this,'sh2')">Registrar ingreso</button><button class="tab" onclick="st(this,'sh3')">Registrar gasto</button></div>
         <div id="sh1" class="sp on">
-          <div class="mg"><div class="mc gr"><div class="mc-l">Total ingresos</div><div class="mc-v" id="hon-ing">$0</div></div><div class="mc rd"><div class="mc-l">Total gastos</div><div class="mc-v" id="hon-gst">$0</div></div><div class="mc bl"><div class="mc-l">Saldo neto</div><div class="mc-v" id="hon-net">$0</div></div></div>
+          <div class="mg"><div class="mc gr"><div class="mc-l">Total ingresos</div><div class="mc-v" id="hon-ing">$0</div></div><div class="mc rd"><div class="mc-l">Total gastos</div><div class="mc-v" id="hon-gst">$0</div></div><div class="mc bl"><div class="mc-l">Saldo neto</div><div class="mc-v" id="hon-net">$0</div></div><div class="mc am"><div class="mc-l">Por cobrar</div><div class="mc-v" id="hon-pend">$0</div><div class="mc-s" id="hon-pend-s">Sin pendientes</div></div></div>
+          <div id="cobros-pend"></div>
           <div class="card" style="padding:0;overflow:hidden">
             <table><thead><tr><th>Fecha</th><th>Concepto</th><th>Contraparte</th><th>Tipo</th><th>Monto</th><th></th></tr></thead>
             <tbody id="tabla-movs"><tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text3)">Sin movimientos</td></tr></tbody></table>
           </div>
         </div>
         <div id="sh2" class="sp"><div class="card"><div class="ct">Registrar ingreso</div>
-          <div class="g3"><div class="fg"><label>Paciente / Origen</label><input id="ing-pac" placeholder="Nombre o referencia"></div><div class="fg"><label>Concepto</label><select id="ing-conc"><option>Consulta primera vez</option><option>Consulta seguimiento</option><option>Honorarios cirugía</option><option>Procedimiento</option><option>Otro</option></select></div><div class="fg"><label>Monto ($)</label><input id="ing-monto" type="number" placeholder="0.00"></div><div class="fg"><label>Forma de pago</label><select id="ing-forma"><option>Efectivo</option><option>Transferencia</option><option>Aseguradora</option><option>Tarjeta</option></select></div><div class="fg"><label>Fecha</label><input id="ing-fecha" type="date"></div></div>
+          <div class="g3"><div class="fg"><label>Paciente / Origen</label><input id="ing-pac" placeholder="Nombre o referencia"></div><div class="fg"><label>Concepto</label><select id="ing-conc"><option>Consulta primera vez</option><option>Consulta seguimiento</option><option>Honorarios cirugía</option><option>Procedimiento</option><option>Otro</option></select></div><div class="fg"><label>Monto ($)</label><input id="ing-monto" type="number" placeholder="0.00"></div><div class="fg"><label>Forma de pago</label><select id="ing-forma"><option>Efectivo</option><option>Transferencia</option><option>Aseguradora</option><option>Tarjeta</option></select></div><div class="fg"><label>Fecha</label><input id="ing-fecha" type="date"></div><div class="fg"><label>Estado del pago</label><select id="ing-estado"><option>Cobrado</option><option>Por cobrar</option></select></div></div>
           <button class="btn bp" onclick="guardarMov('ingreso')">Registrar ingreso</button>
         </div></div>
         <div id="sh3" class="sp"><div class="card"><div class="ct">Registrar gasto</div>
           <div class="g3"><div class="fg"><label>Concepto</label><select id="gst-conc"><option>Renta</option><option>Material quirúrgico</option><option>Ayudantía</option><option>Honorarios asistente</option><option>Capacitación</option><option>Otro</option></select></div><div class="fg"><label>Destinatario</label><input id="gst-dest" placeholder="A quién se paga"></div><div class="fg"><label>Monto ($)</label><input id="gst-monto" type="number" placeholder="0.00"></div><div class="fg"><label>Método</label><select id="gst-met"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option></select></div><div class="fg"><label>Fecha</label><input id="gst-fecha" type="date"></div></div>
           <button class="btn bp" onclick="guardarMov('gasto')">Registrar gasto</button>
         </div></div>
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+      <div id="page-estadisticas" class="page">
+        <div class="est-head"><div class="sec-l" style="margin:0">Resumen del año</div><select id="est-anio" onchange="EST_SEL=null;renderEstadisticas()" aria-label="Año"></select></div>
+        <div class="mg kpis" id="est-kpis"></div>
+        <div id="est-cuerpo"></div>
       </div>
 
       <!-- ASEGURADORAS -->
@@ -721,6 +788,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <div class="fg"><label>Seguimiento ($)</label><input id="cfg-t2" type="number" placeholder="0.00"></div>
               <div class="fg"><label>Urgencia ($)</label><input id="cfg-t3" type="number" placeholder="0.00"></div>
               <button class="btn bp" onclick="guardarConfig()">Guardar tarifas</button>
+            </div>
+            <div class="card"><div class="ct">Automatizaciones</div>
+              <div class="fg"><label>Revisiones postoperatorias (días después de la cirugía)</label><input id="cfg-segpost" placeholder="7, 42, 90"></div>
+              <div class="fg"><label>Avisar cobros pendientes después de (días)</label><input id="cfg-diascobro" type="number" min="1" placeholder="30"></div>
+              <button class="btn bp" onclick="guardarAuto()">Guardar</button>
             </div>
             <div class="card"><div class="ct">Datos y respaldo</div>
               <div style="font-size:12px;color:var(--text2);line-height:1.8;margin-bottom:10px">Los datos se guardan en este dispositivo (localStorage).<br>Se conservan al cerrar la pestaña.<br>Exporte periódicamente como respaldo.</div>
@@ -812,7 +884,7 @@ function showPg(pg,t){
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
   document.getElementById('page-'+pg).classList.add('on');
   document.getElementById('pg-title').textContent=t;
-  setMainBtn(pg);
+  setMainBtn(pg);if(pg==='estadisticas')renderEstadisticas();
   document.querySelectorAll('.nb').forEach(b=>{if((b.getAttribute('onclick')||'').includes("'"+pg+"'"))b.classList.add('on')});
 }
 function ir(btn,pg,t){
@@ -821,7 +893,7 @@ function ir(btn,pg,t){
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
   document.getElementById('page-'+pg).classList.add('on');
   document.getElementById('pg-title').textContent=t;
-  setMainBtn(pg);
+  setMainBtn(pg);if(pg==='estadisticas')renderEstadisticas();
   btn.classList.add('on');
 }
 function st(tab,spId){
@@ -900,7 +972,8 @@ function addNota(id){const inp=document.getElementById('nota-inp'),txt=inp.value
 function eliminarPaciente(id){if(!confirm('¿Eliminar este paciente?'))return;DB.set('pacientes',DB.get('pacientes').filter(x=>x.id!==id));DB.set('tareas',DB.get('tareas').map(t=>t.pacId===id?{...t,pacId:''}:t));renderTareas();renderPacientes();actualizarSelects();actualizarKPIs();document.getElementById('exp-content').innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:32px">Paciente eliminado</div>'}
 function actualizarSelects(){const opts='<option value="">Seleccionar...</option>'+DB.get('pacientes').map(p=>`<option value="${p.id}">${esc(p.nom)} ${esc(p.ap1)}</option>`).join('');['cita-pac','cir-pac'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=opts});
   const optsT='<option value="">Sin paciente</option>'+opts.replace('<option value="">Seleccionar...</option>','');
-  ['tar-pac','tm-pac'].forEach(id=>{const el=document.getElementById(id);if(el){const v=el.value;el.innerHTML=optsT;el.value=v}})}
+  ['tar-pac','tm-pac'].forEach(id=>{const el=document.getElementById(id);if(el){const v=el.value;el.innerHTML=optsT;el.value=v}});
+  selectsBroker()}
 
 // ── AGENDA ──
 let calYear=new Date().getFullYear(),calMonth=new Date().getMonth();
@@ -944,44 +1017,59 @@ function guardarCirugia(){
   const pacId=document.getElementById('cir-pac').value,proc=document.getElementById('cir-proc').value.trim(),fecha=document.getElementById('cir-fecha').value;
   if(!pacId||!proc||!fecha){toast('Paciente, procedimiento y fecha son obligatorios','err');return}
   const pac=DB.get('pacientes').find(p=>p.id===pacId);
-  const cirs=DB.get('cirugias');
-  cirs.push({id:uid(),pacId,pacNombre:pac?pac.nom+' '+pac.ap1:'—',proc,fecha,hosp:document.getElementById('cir-hosp').value,seg:document.getElementById('cir-seg').value,est:document.getElementById('cir-est').value,notas:document.getElementById('cir-notas').value,historial:false});
-  DB.set('cirugias',cirs);['cir-pac','cir-proc','cir-fecha','cir-hosp','cir-notas'].forEach(id=>document.getElementById(id).value='');
-  renderCirugias();actualizarKPIs();toast('Cirugía guardada');st(document.querySelectorAll('#page-cirugias .tab')[0],'sci1');
+  const cirs=DB.get('cirugias'),cirId=uid();
+  cirs.push({id:cirId,pacId,pacNombre:pac?pac.nom+' '+pac.ap1:'—',proc,fecha,hosp:document.getElementById('cir-hosp').value,seg:document.getElementById('cir-seg').value,brokerId:document.getElementById('cir-brk').value,brokerNom:nomBroker(document.getElementById('cir-brk').value),est:document.getElementById('cir-est').value,notas:document.getElementById('cir-notas').value,historial:false});
+  DB.set('cirugias',cirs);['cir-pac','cir-proc','cir-fecha','cir-hosp','cir-notas','cir-brk'].forEach(id=>document.getElementById(id).value='');
+  // Seguimiento postoperatorio: una tarea por cada revisión, ligada al paciente y a la cirugía
+  let nSeg=0;
+  if(document.getElementById('cir-seg-post').checked){
+    const tareas=DB.get('tareas');
+    diasSeguimiento().forEach(d=>{tareas.push({id:uid(),txt:'Revisión postoperatoria ('+etiquetaDias(d)+') — '+proc,fecha:sumarDias(fecha,d),prior:'Normal',cat:'Clínica',pacId,cirId,done:false,subs:[],notas:''});nSeg++});
+    DB.set('tareas',tareas);renderTareas();
+  }
+  renderCirugias();actualizarKPIs();toast(nSeg?'Cirugía guardada y '+nSeg+' revisiones agregadas a Tareas':'Cirugía guardada');st(document.querySelectorAll('#page-cirugias .tab')[0],'sci1');
 }
 function renderCirugias(){
   const cirs=DB.get('cirugias');const prog=cirs.filter(c=>!c.historial);const hist=cirs.filter(c=>c.historial);
   const elP=document.getElementById('lista-cirug-prog'),elH=document.getElementById('lista-cirug-hist');
   if(!prog.length){elP.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:32px">Sin cirugías programadas</div>'}
-  else{elP.innerHTML='<div class="card" style="padding:0;overflow:hidden"><table><thead><tr><th>Paciente</th><th>Procedimiento</th><th>Fecha</th><th>Hospital</th><th>Aseguradora</th><th>Estado</th><th></th></tr></thead><tbody>'+prog.map(c=>`<tr><td>${esc(c.pacNombre)}</td><td>${esc(c.proc)}</td><td>${esc(c.fecha)}</td><td>${esc(c.hosp||'—')}</td><td>${esc(c.seg)}</td><td>${pillEst(c.est)}</td><td><button class="btn bo" style="font-size:11px;padding:2px 7px" onclick="moverHistorial('${c.id}')">Realizada</button> <button class="btn bd" style="font-size:11px;padding:2px 7px" onclick="eliminarCirugia('${c.id}')">×</button></td></tr>`).join('')+'</tbody></table></div>'}
+  else{elP.innerHTML='<div class="card" style="padding:0;overflow:hidden"><table><thead><tr><th>Paciente</th><th>Procedimiento</th><th>Fecha</th><th>Hospital</th><th>Aseguradora</th><th>Broker</th><th>Estado</th><th></th></tr></thead><tbody>'+prog.map(c=>`<tr><td>${esc(c.pacNombre)}</td><td>${esc(c.proc)}</td><td>${esc(c.fecha)}</td><td>${esc(c.hosp||'—')}</td><td>${esc(c.seg)}</td><td>${esc(brokerDe(c))}</td><td>${pillEst(c.est)}</td><td><button class="btn bo" style="font-size:11px;padding:2px 7px" onclick="moverHistorial('${c.id}')">Realizada</button> <button class="btn bd" style="font-size:11px;padding:2px 7px" onclick="eliminarCirugia('${c.id}')">×</button></td></tr>`).join('')+'</tbody></table></div>'}
   if(!hist.length){elH.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:32px">Sin historial</div>'}
-  else{elH.innerHTML='<div class="card" style="padding:0;overflow:hidden"><table><thead><tr><th>Paciente</th><th>Procedimiento</th><th>Fecha</th><th>Aseguradora</th><th>Estado</th></tr></thead><tbody>'+hist.map(c=>`<tr><td>${esc(c.pacNombre)}</td><td>${esc(c.proc)}</td><td>${esc(c.fecha)}</td><td>${esc(c.seg)}</td><td>${pillEst(c.est)}</td></tr>`).join('')+'</tbody></table></div>'}
+  else{elH.innerHTML='<div class="card" style="padding:0;overflow:hidden"><table><thead><tr><th>Paciente</th><th>Procedimiento</th><th>Fecha</th><th>Aseguradora</th><th>Broker</th><th>Estado</th></tr></thead><tbody>'+hist.map(c=>`<tr><td>${esc(c.pacNombre)}</td><td>${esc(c.proc)}</td><td>${esc(c.fecha)}</td><td>${esc(c.seg)}</td><td>${esc(brokerDe(c))}</td><td>${pillEst(c.est)}</td></tr>`).join('')+'</tbody></table></div>'}
 }
 function moverHistorial(id){const cirs=DB.get('cirugias');const i=cirs.findIndex(c=>c.id===id);if(i>=0){cirs[i].historial=true;cirs[i].est='Realizada';DB.set('cirugias',cirs);renderCirugias();actualizarKPIs()}}
-function eliminarCirugia(id){if(!confirm('¿Eliminar esta cirugía?'))return;DB.set('cirugias',DB.get('cirugias').filter(c=>c.id!==id));renderCirugias();actualizarKPIs()}
+function eliminarCirugia(id){
+  const rev=DB.get('tareas').filter(t=>t.cirId===id&&!t.done).length;
+  if(!confirm('¿Eliminar esta cirugía?'+(rev?' También se borrarán sus '+rev+' revisiones pendientes.':'')))return;
+  DB.set('cirugias',DB.get('cirugias').filter(c=>c.id!==id));
+  if(rev){DB.set('tareas',DB.get('tareas').filter(t=>!(t.cirId===id&&!t.done)));renderTareas()}
+  renderCirugias();actualizarKPIs();
+}
 
 // ── HONORARIOS ──
 function guardarMov(tipo){
   const movs=DB.get('movimientos');
   if(tipo==='ingreso'){
     const monto=parseFloat(document.getElementById('ing-monto').value)||0;if(!monto){toast('Ingrese un monto','err');return}
-    movs.push({id:uid(),tipo:'ingreso',pac:document.getElementById('ing-pac').value,conc:document.getElementById('ing-conc').value,monto,forma:document.getElementById('ing-forma').value,fecha:document.getElementById('ing-fecha').value||new Date().toLocaleDateString('es-MX')});
-    DB.set('movimientos',movs);['ing-pac','ing-monto','ing-fecha'].forEach(id=>document.getElementById(id).value='');
+    const pend=document.getElementById('ing-estado').value==='Por cobrar';
+    movs.push({id:uid(),tipo:'ingreso',pac:document.getElementById('ing-pac').value,conc:document.getElementById('ing-conc').value,monto,forma:document.getElementById('ing-forma').value,fecha:document.getElementById('ing-fecha').value||hoyISO(),pend});
+    DB.set('movimientos',movs);['ing-pac','ing-monto','ing-fecha'].forEach(id=>document.getElementById(id).value='');document.getElementById('ing-estado').value='Cobrado';
   }else{
     const monto=parseFloat(document.getElementById('gst-monto').value)||0;if(!monto){toast('Ingrese un monto','err');return}
-    movs.push({id:uid(),tipo:'gasto',pac:document.getElementById('gst-dest').value,conc:document.getElementById('gst-conc').value,monto,forma:document.getElementById('gst-met').value,fecha:document.getElementById('gst-fecha').value||new Date().toLocaleDateString('es-MX')});
+    movs.push({id:uid(),tipo:'gasto',pac:document.getElementById('gst-dest').value,conc:document.getElementById('gst-conc').value,monto,forma:document.getElementById('gst-met').value,fecha:document.getElementById('gst-fecha').value||hoyISO()});
     DB.set('movimientos',movs);['gst-dest','gst-monto','gst-fecha'].forEach(id=>document.getElementById(id).value='');
   }
   renderHonorarios();actualizarKPIs();toast('Movimiento registrado');st(document.querySelectorAll('#page-honorarios .tab')[0],'sh1');
 }
 function renderHonorarios(){
   const movs=DB.get('movimientos').sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  const ing=movs.filter(m=>m.tipo==='ingreso').reduce((s,m)=>s+m.monto,0);
+  const ing=movs.filter(cobrado).reduce((s,m)=>s+m.monto,0);
   const gst=movs.filter(m=>m.tipo==='gasto').reduce((s,m)=>s+m.monto,0);
+  renderCobros(movs);
   document.getElementById('hon-ing').textContent=fmt(ing);document.getElementById('hon-gst').textContent=fmt(gst);document.getElementById('hon-net').textContent=fmt(ing-gst);
   const tb=document.getElementById('tabla-movs');
   if(!movs.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text3)">Sin movimientos</td></tr>';return}
-  tb.innerHTML=movs.map(m=>`<tr><td>${esc(m.fecha)}</td><td>${esc(m.conc)}</td><td>${esc(m.pac||'—')}</td><td><span class="pill ${m.tipo==='ingreso'?'p-gr':'p-rd'}">${m.tipo==='ingreso'?'Ingreso':'Gasto'}</span></td><td style="font-weight:500;color:${m.tipo==='ingreso'?'var(--green)':'var(--red)'}">${m.tipo==='ingreso'?'+':'−'}${fmt(m.monto)}</td><td><button class="btn bd" style="font-size:10px;padding:2px 7px" onclick="eliminarMov('${m.id}')">×</button></td></tr>`).join('');
+  tb.innerHTML=movs.map(m=>`<tr><td>${esc(m.fecha)}</td><td>${esc(m.conc)}</td><td>${esc(m.pac||'—')}</td><td>${m.pend?'<span class="pill p-am">Por cobrar</span>':`<span class="pill ${m.tipo==='ingreso'?'p-gr':'p-rd'}">${m.tipo==='ingreso'?'Ingreso':'Gasto'}</span>`}</td><td style="font-weight:500;color:${m.pend?'var(--amber)':m.tipo==='ingreso'?'var(--green)':'var(--red)'}">${m.tipo==='ingreso'?'+':'−'}${fmt(m.monto)}</td><td><button class="btn bd" style="font-size:10px;padding:2px 7px" onclick="eliminarMov('${m.id}')">×</button></td></tr>`).join('');
 }
 function eliminarMov(id){if(!confirm('¿Eliminar este movimiento?'))return;DB.set('movimientos',DB.get('movimientos').filter(m=>m.id!==id));renderHonorarios();actualizarKPIs()}
 
@@ -1007,13 +1095,15 @@ function registrarCirugia(){
   const fecha=document.getElementById('cir-fecha-cobro').value||hoyISO();
   const forma=document.getElementById('cir-forma').value;
   const conEgr=document.getElementById('cir-con-egr').checked;
+  const pend=document.getElementById('cir-estado').value==='Por cobrar';
   const movs=DB.get('movimientos');
-  movs.push({id:uid(),tipo:'ingreso',pac:ref,conc:'Honorarios cirugía',monto:ing,forma,fecha});
+  movs.push({id:uid(),tipo:'ingreso',pac:ref,conc:'Honorarios cirugía',monto:ing,forma,fecha,pend});
   if(conEgr)egresos.forEach(e=>movs.push({id:uid(),tipo:'gasto',pac:ref,conc:e.n,monto:e.m,forma:'—',fecha}));
   DB.set('movimientos',movs);
   const n=conEgr?egresos.length:0;
   renderHonorarios();actualizarKPIs();resetCir();
-  toast('Registrado en Honorarios: +'+fmt(ing)+(n?' y '+n+' egreso'+(n>1?'s':''):''));
+  document.getElementById('cir-estado').value='Cobrado';
+  toast((pend?'Registrado como pendiente de cobro: ':'Registrado en Honorarios: +')+fmt(ing)+(n?' y '+n+' egreso'+(n>1?'s':''):''));
 }
 
 // ── BROKERS ──
@@ -1025,6 +1115,7 @@ function addBroker(){
   renderBrokers();actualizarKPIs();st(document.querySelectorAll('#page-brokers .tab')[0],'sb1');
 }
 function renderBrokers(){
+  selectsBroker();
   const brokers=DB.get('brokers');const el=document.getElementById('bk-list');
   if(!brokers.length){el.innerHTML='<div style="text-align:center;padding:32px;color:var(--text3);font-size:12px">Sin brokers registrados</div>';return}
   el.innerHTML=brokers.map(b=>`<div class="bk-card">
@@ -1216,9 +1307,10 @@ function filaTarea(t,conBorrar,sinPaciente){
 function renderTareas(){
   const tareas=DB.get('tareas');const el=document.getElementById('lista-tareas');
   // Pendientes primero; las completadas al final
-  const orden=[...tareas.filter(t=>!t.done),...tareas.filter(t=>t.done)];
+  const porFecha=(a,b)=>(a.fecha||'9999').localeCompare(b.fecha||'9999');
+  const orden=[...tareas.filter(t=>!t.done).sort(porFecha),...tareas.filter(t=>t.done)];
   el.innerHTML=orden.length?orden.map(t=>filaTarea(t,true)).join(''):'<div class="empty">Sin tareas. Cree una y toque para agregarle subtareas.</div>';
-  const pendientes=tareas.filter(t=>!t.done).slice(0,5);
+  const pendientes=tareas.filter(t=>!t.done).sort(porFecha).slice(0,5);
   document.getElementById('tareas-inicio-list').innerHTML=pendientes.length?pendientes.map(t=>filaTarea(t,false)).join(''):'<div class="empty">Sin tareas pendientes</div>';
   document.getElementById('badge-tareas').textContent=tareas.filter(t=>!t.done).length;
   renderTareasPaciente();
@@ -1293,11 +1385,179 @@ function irPaciente(pid){
 }
 function eliminarTareaModal(){const id=TID;cerrarTarea();eliminarTarea(id)}
 
+// ── FECHAS ──
+// Acepta 'AAAA-MM-DD' y el formato antiguo 'd/m/aaaa'
+function parseFecha(s){
+  s=String(s||'');let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],m[2]-1,+m[1]);return null;
+}
+const isoDe=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function sumarDias(iso,n){const d=parseFecha(iso)||new Date();d.setDate(d.getDate()+n);return isoDe(d)}
+function diasDesde(s){const d=parseFecha(s);return d?Math.round((parseFecha(hoyISO())-d)/864e5):0}
+
+// ── AUTOMATIZACIONES (Configuración) ──
+const cfgAuto=()=>{const c=DB.getObj('config');return{seg:c.segpost??'7, 42, 90',dias:parseInt(c.diascobro)||30}};
+const diasSeguimiento=()=>[...new Set(String(cfgAuto().seg).split(/[,;\s]+/).map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<=730))].sort((a,b)=>a-b);
+function etiquetaDias(d){if(d%30===0)return d/30+(d===30?' mes':' meses');if(d%7===0)return d/7+(d===7?' semana':' semanas');return d+(d===1?' día':' días')}
+function actualizarSegDesc(){const l=diasSeguimiento();document.getElementById('seg-post-desc').textContent=l.length?l.map(etiquetaDias).join(', '):'ninguna configurada'}
+function guardarAuto(){
+  const seg=document.getElementById('cfg-segpost').value.trim(),dias=parseInt(document.getElementById('cfg-diascobro').value)||30;
+  DB.setObj('config',{...DB.getObj('config'),segpost:seg,diascobro:dias});
+  actualizarSegDesc();renderHonorarios();actualizarKPIs();toast('Automatizaciones guardadas');
+}
+
+// ── COBRANZA ──
+const cobrado=m=>m.tipo==='ingreso'&&!m.pend;
+function renderCobros(movs){
+  const dl=cfgAuto().dias,pend=movs.filter(m=>m.tipo==='ingreso'&&m.pend).sort((a,b)=>diasDesde(b.fecha)-diasDesde(a.fecha));
+  const venc=pend.filter(m=>diasDesde(m.fecha)>=dl).length,tot=pend.reduce((s,m)=>s+m.monto,0);
+  document.getElementById('hon-pend').textContent=fmt(tot);
+  document.getElementById('hon-pend-s').textContent=pend.length?pend.length+' pendiente'+(pend.length>1?'s':'')+(venc?' · '+venc+' vencido'+(venc>1?'s':''):''):'Sin pendientes';
+  document.getElementById('cobros-pend').innerHTML=pend.length?`<div class="card"><div class="ct">Cobros pendientes<span style="font-size:12px;color:var(--text3);font-weight:400;letter-spacing:0">Aviso a los ${dl} días</span></div>`+pend.map(m=>{const d=diasDesde(m.fecha);return`<div class="cobro-row"><div style="min-width:0"><div class="cobro-t">${esc(m.pac||m.conc)}</div><div class="cobro-s">${esc(m.conc)} · ${esc(m.forma)} · ${esc(m.fecha)}</div></div><span class="pill ${d>=dl?'p-rd':'p-am'}">${d<=0?'Reciente':'Hace '+d+(d===1?' día':' días')}</span><span class="cobro-m">${fmt(m.monto)}</span><button class="btn bo" style="font-size:11.5px;padding:4px 10px" onclick="marcarCobrado('${m.id}')">Cobrado</button></div>`}).join('')+'</div>':'';
+}
+function marcarCobrado(id){
+  const movs=DB.get('movimientos'),m=movs.find(x=>x.id===id);if(!m)return;
+  m.pend=false;m.fechaReg=m.fecha;m.fecha=hoyISO(); // el ingreso cuenta en el mes en que se cobró
+  DB.set('movimientos',movs);renderHonorarios();actualizarKPIs();toast('Cobro registrado: +'+fmt(m.monto));
+}
+
+// ── BROKERS EN CIRUGÍAS ──
+const nomBroker=id=>{const b=id&&DB.get('brokers').find(x=>x.id===id);return b?b.nom:''};
+const brokerDe=c=>(c.brokerId&&nomBroker(c.brokerId))||c.brokerNom||'Directo';
+function selectsBroker(){
+  const opts='<option value="">Directo (sin broker)</option>'+DB.get('brokers').map(b=>`<option value="${b.id}">${esc(b.nom)}</option>`).join('');
+  const el=document.getElementById('cir-brk');if(el){const v=el.value;el.innerHTML=opts;el.value=v}
+  if(document.getElementById('bono-res'))renderBono();
+}
+
+// ── BONO A BROKERS (Calculadora) ──
+// Esquema guardado en la configuración: {tipo:'monto'|'pct', valor, esc:[{desde,val}]}
+const BONO_DEF={tipo:'monto',valor:0,esc:[{desde:1,val:2000},{desde:5,val:3000},{desde:10,val:4000}],escPct:[{desde:1,val:3},{desde:5,val:5},{desde:10,val:7}]};
+const escKey=b=>b.tipo==='pct'?'escPct':'esc'; // cada tipo de bono tiene sus propios escalones
+const bonoCfg=()=>({...BONO_DEF,...(DB.getObj('config').bono||{})});
+function guardarBono(b){DB.setObj('config',{...DB.getObj('config'),bono:b})}
+function cargarBono(){
+  const b=bonoCfg(),hoy=new Date();
+  document.getElementById('bono-tipo').value=b.tipo;document.getElementById('bono-valor').value=b.valor||'';
+  const m=document.getElementById('bono-mes');if(!m.value)m.value=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0');
+  const anios=new Set([hoy.getFullYear()]);DB.get('cirugias').forEach(c=>{const d=parseFecha(c.fecha);if(d)anios.add(d.getFullYear())});
+  const sa=document.getElementById('bono-anio'),va=+sa.value||hoy.getFullYear();
+  sa.innerHTML=[...anios].sort((a,b)=>b-a).map(a=>`<option${a===va?' selected':''}>${a}</option>`).join('');
+  renderEscalones();renderBono();
+}
+function cambioBono(){
+  const b=bonoCfg();b.tipo=document.getElementById('bono-tipo').value;b.valor=parseFloat(document.getElementById('bono-valor').value)||0;guardarBono(b);
+  const anual=document.getElementById('bono-per').value==='anio';
+  document.getElementById('bono-mes-w').style.display=anual?'none':'';document.getElementById('bono-anio-w').style.display=anual?'':'none';
+  document.getElementById('bono-valor-w').style.display=b.tipo==='pct'?'':'none';
+  renderEscalones();renderBono();
+}
+function renderEscalones(){
+  const b=bonoCfg(),pct=b.tipo==='pct';
+  document.getElementById('bono-valor-w').style.display=pct?'':'none';
+  document.getElementById('bono-esc').innerHTML=b[escKey(b)].map((e,i)=>`<div class="esc-row"><span>Desde</span><input type="number" min="1" value="${e.desde}" onchange="editEscalon(${i},'desde',this.value)" aria-label="Desde cuántas cirugías"><span>cirugías:</span><input type="number" min="0" step="${pct?'0.5':'100'}" value="${e.val}" onchange="editEscalon(${i},'val',this.value)" aria-label="Bono"><button class="btn bd" style="padding:3px 9px;font-size:11px" onclick="delEscalon(${i})" aria-label="Quitar escalón">×</button></div>`).join('')+
+    `<div style="font-size:11.5px;color:var(--text3);margin:-2px 0 10px">${pct?'Segundo campo: % del valor de cada cirugía':'Segundo campo: $ por cirugía'}</div>`;
+}
+function editEscalon(i,k,v){const b=bonoCfg(),e=b[escKey(b)];e[i][k]=Math.max(0,parseFloat(v)||0);e.sort((x,y)=>x.desde-y.desde);guardarBono(b);renderEscalones();renderBono()}
+function addEscalon(){const b=bonoCfg(),e=b[escKey(b)],u=e.at(-1);e.push({desde:u?u.desde+5:1,val:u?u.val:0});guardarBono(b);renderEscalones();renderBono()}
+function delEscalon(i){const b=bonoCfg();b[escKey(b)].splice(i,1);guardarBono(b);renderEscalones();renderBono()}
+// Escalón alcanzado con n cirugías (el más alto cuyo "desde" se cumple)
+const escalonDe=(esc,n)=>{let r=null,i=-1;esc.forEach((e,j)=>{if(n>=e.desde){r=e;i=j}});return{e:r,i,sig:esc[i+1]||null}};
+function renderBono(){
+  const el=document.getElementById('bono-res');if(!el)return;
+  const b=bonoCfg(),anual=document.getElementById('bono-per').value==='anio',solo=document.getElementById('bono-solo-real').checked,hoy=hoyISO();
+  const pref=anual?document.getElementById('bono-anio').value:document.getElementById('bono-mes').value;
+  const brokers=DB.get('brokers');
+  if(!brokers.length){el.innerHTML='<div class="empty" style="padding:20px">Registre sus brokers en <b>Brokers y grupos</b> y elija el broker al programar cada cirugía.</div>';return}
+  const cuenta={};DB.get('cirugias').forEach(c=>{if(!c.brokerId||!String(c.fecha).startsWith(pref))return;if(solo&&!(c.historial||c.fecha<=hoy))return;cuenta[c.brokerId]=(cuenta[c.brokerId]||0)+1});
+  if(b.tipo==='pct'&&!b.valor){el.innerHTML='<div class="empty" style="padding:20px">Escriba el valor promedio por cirugía para calcular el porcentaje.</div>';return}
+  const porCir=e=>e?(b.tipo==='pct'?b.valor*e.val/100:e.val):0;
+  let total=0,totalCir=0;
+  const filas=brokers.map(k=>({k,n:cuenta[k.id]||0})).sort((x,y)=>y.n-x.n).map(({k,n})=>{
+    const {e,i,sig}=escalonDe(b[escKey(b)],n),pc=porCir(e),bono=pc*n;total+=bono;totalCir+=n;
+    const prox=sig?`${sig.desde-n===1?'Falta 1':'Faltan '+(sig.desde-n)} para el escalón ${i+2} (${b.tipo==='pct'?sig.val+'%':fmt(sig.val)} por cirugía)`:(e?'Escalón más alto':'');
+    return`<tr><td><div style="color:var(--text);font-weight:500">${esc(k.nom)}</div><div class="bono-prox">${prox}</div></td><td>${n}</td><td>${e?'Escalón '+(i+1):'—'}</td><td>${e?fmt(pc):'—'}</td><td style="font-weight:600;color:var(--text)">${fmt(bono)}</td><td>${bono?`<button class="btn bo" style="font-size:11px;padding:3px 9px" onclick="registrarBono('${k.id}',${Math.round(bono)},${n})">Registrar pago</button>`:''}</td></tr>`}).join('');
+  const etiqueta=anual?pref:(()=>{const[y,m]=pref.split('-');return MESES[+m-1]+' '+y})();
+  el.innerHTML=`<div style="overflow-x:auto"><table class="bono-t"><thead><tr><th>Broker</th><th>Cirugías</th><th>Escalón</th><th>Bono por cirugía</th><th>Bono total</th><th></th></tr></thead><tbody>${filas}</tbody>
+    <tfoot><tr><td style="font-weight:600;color:var(--text)">Total ${esc(etiqueta)}</td><td style="font-weight:600">${totalCir}</td><td></td><td></td><td style="font-weight:700;color:var(--brand)">${fmt(total)}</td><td></td></tr></tfoot></table></div>`;
+}
+function registrarBono(id,monto,n){
+  const nom=nomBroker(id),anual=document.getElementById('bono-per').value==='anio';
+  const per=anual?document.getElementById('bono-anio').value:document.getElementById('bono-mes').value;
+  if(!confirm('¿Registrar el pago de '+fmt(monto)+' a '+nom+' como gasto?'))return;
+  const movs=DB.get('movimientos');movs.push({id:uid(),tipo:'gasto',pac:nom,conc:'Bono broker '+per+' ('+n+' cirugías)',monto,forma:'Transferencia',fecha:hoyISO()});
+  DB.set('movimientos',movs);renderHonorarios();actualizarKPIs();toast('Bono registrado en gastos: '+fmt(monto));
+}
+
+// ── ESTADÍSTICAS ──
+const MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+let EST=null,EST_SEL=null;
+function hbars(obj,f){
+  const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!e.length)return'<div class="empty" style="padding:20px">Sin datos</div>';
+  const max=e[0][1]||1;return e.map(([k,v])=>`<div class="hb"><span class="hb-l" title="${esc(k)}">${esc(k)}</span><span class="hb-v">${f(v)}</span><span class="hb-t"><b style="width:${v/max*100}%"></b></span></div>`).join('');
+}
+function renderEstadisticas(){
+  const movs=DB.get('movimientos'),cirs=DB.get('cirugias'),hoy=new Date(),sel=document.getElementById('est-anio');
+  const anios=new Set([hoy.getFullYear()]);[...movs,...cirs].forEach(x=>{const d=parseFecha(x.fecha);if(d)anios.add(d.getFullYear())});
+  const prev=+sel.value||hoy.getFullYear();
+  sel.innerHTML=[...anios].sort((a,b)=>b-a).map(a=>`<option${a===prev?' selected':''}>${a}</option>`).join('');
+  const A=+sel.value,z=()=>Array(12).fill(0),ing=z(),gst=z(),real=z(),prog=z(),formas={},aseg={},procs={};
+  let honCir=0,nHonCir=0;
+  movs.forEach(m=>{const d=parseFecha(m.fecha);if(!d||d.getFullYear()!==A)return;const i=d.getMonth();
+    if(m.tipo==='gasto')gst[i]+=m.monto;else if(!m.pend){ing[i]+=m.monto;const f=m.forma||'—';formas[f]=(formas[f]||0)+m.monto}
+    if(m.tipo==='ingreso'&&m.conc==='Honorarios cirugía'){honCir+=m.monto;nHonCir++}});
+  const hoyS=hoyISO();
+  cirs.forEach(c=>{const d=parseFecha(c.fecha);if(!d||d.getFullYear()!==A)return;(c.historial||c.fecha<=hoyS?real:prog)[d.getMonth()]++;
+    const s=brokerDe(c);aseg[s]=(aseg[s]||0)+1;const p=(c.proc||'').trim();if(p)procs[p]=(procs[p]||0)+1});
+  const sum=a=>a.reduce((x,y)=>x+y,0),tI=sum(ing),tG=sum(gst),tR=sum(real),tP=sum(prog);
+  const pendM=movs.filter(m=>m.tipo==='ingreso'&&m.pend),tPend=pendM.reduce((s,m)=>s+m.monto,0);
+  EST={A,ing,gst,real,prog};
+  document.getElementById('est-kpis').innerHTML=`
+    <div class="mc gr"><div class="mc-l">Ingresos</div><div class="mc-v">${fmt(tI)}</div><div class="mc-s">cobrados en ${A}</div></div>
+    <div class="mc rd"><div class="mc-l">Gastos</div><div class="mc-v">${fmt(tG)}</div><div class="mc-s">en ${A}</div></div>
+    <div class="mc bl"><div class="mc-l">Utilidad</div><div class="mc-v">${fmt(tI-tG)}</div><div class="mc-s">ingresos − gastos</div></div>
+    <div class="mc"><div class="mc-l">Cirugías</div><div class="mc-v">${tR}</div><div class="mc-s">${tP?tP+' más programadas':'realizadas'}</div></div>
+    <div class="mc"><div class="mc-l">Promedio</div><div class="mc-v">${fmt(nHonCir?honCir/nHonCir:0)}</div><div class="mc-s">honorario por cirugía</div></div>
+    <div class="mc am"><div class="mc-l">Por cobrar</div><div class="mc-v">${fmt(tPend)}</div><div class="mc-s">${pendM.length} pendiente${pendM.length===1?'':'s'}</div></div>`;
+  const cuerpo=document.getElementById('est-cuerpo');
+  if(!tI&&!tG&&!tR&&!tP){cuerpo.innerHTML=`<div class="card"><div class="empty">Aún no hay datos en ${A}.<br>Registre cirugías y cobros para ver aquí sus gráficas.</div></div>`;return}
+  const esteAnio=A===hoy.getFullYear(),mesHoy=hoy.getMonth(),xs=MESES.map((m,i)=>`<span class="${esteAnio&&i===mesHoy?'hoy':''}">${m}</span>`).join('');
+  const maxV=Math.max(...ing,...gst,1),maxC=Math.max(...real.map((r,i)=>r+prog[i]),1);
+  const meses=esteAnio?mesHoy+1:12,mejorC=real.indexOf(Math.max(...real)),mejorI=ing.indexOf(Math.max(...ing));
+  cuerpo.innerHTML=`
+    <div class="card"><div class="ct">Ingresos y gastos por mes</div>
+      <div class="leg"><span><i style="background:var(--brand)"></i>Ingresos cobrados</span><span><i style="background:var(--red);opacity:.7"></i>Gastos</span><span style="margin-left:auto;color:var(--text3)">Escala hasta ${fmt(maxV)}</span></div>
+      <div class="chart" id="ch-ing">${MESES.map((m,i)=>`<div class="col" onclick="detIng(${i})" title="${m}: ${fmt(ing[i])} / ${fmt(gst[i])}"><div class="b ing" style="height:${ing[i]/maxV*100}%"></div><div class="b gst" style="height:${gst[i]/maxV*100}%"></div></div>`).join('')}</div>
+      <div class="chart-x">${xs}</div>
+      <div class="chart-det" id="det-ing"></div></div>
+    <div class="card"><div class="ct">Cirugías por mes</div>
+      <div class="leg"><span><i style="background:var(--brand)"></i>Realizadas</span><span><i style="background:var(--brand-soft)"></i>Programadas</span></div>
+      <div class="chart" id="ch-cir">${MESES.map((m,i)=>{const t=real[i]+prog[i];return`<div class="col cv" onclick="detCir(${i})" title="${m}: ${t} cirugías"><span class="v">${t||''}</span><div class="stk" style="height:calc(${t/maxC*100}% - 18px)"><div class="s prog" style="flex:${prog[i]}"></div><div class="s real" style="flex:${real[i]}"></div></div></div>`}).join('')}</div>
+      <div class="chart-x">${xs}</div>
+      <div class="chart-det" id="det-cir"></div>
+      <div style="font-size:12.5px;color:var(--text3);margin-top:10px">Promedio: <b style="color:var(--text2)">${(tR/meses).toFixed(1)} cirugías al mes</b>${tR?` · Mes con más cirugías: <b style="color:var(--text2)">${MESES[mejorC]} (${real[mejorC]})</b>`:''}${tI?` · Mejor mes en ingresos: <b style="color:var(--text2)">${MESES[mejorI]}</b>`:''}</div></div>
+    <div class="g3" style="align-items:start">
+      <div class="card"><div class="ct">Cirugías por broker</div>${hbars(aseg,v=>v)}</div>
+      <div class="card"><div class="ct">Procedimientos más frecuentes</div>${hbars(procs,v=>v)}</div>
+      <div class="card"><div class="ct">Ingresos por forma de pago</div>${hbars(formas,fmt)}</div>
+    </div>`;
+  const ini=EST_SEL??(esteAnio?mesHoy:mejorI);detIng(ini);detCir(ini);
+}
+function marcarCol(ch,i){document.querySelectorAll('#'+ch+' .col').forEach((c,j)=>c.classList.toggle('sel',j===i))}
+function detIng(i){if(!EST)return;EST_SEL=i;marcarCol('ch-ing',i);const{A,ing,gst}=EST;
+  document.getElementById('det-ing').innerHTML=`<b>${MESES[i]} ${A}</b> · Ingresos <b>${fmt(ing[i])}</b> · Gastos <b>${fmt(gst[i])}</b> · Utilidad <b>${fmt(ing[i]-gst[i])}</b>`}
+function detCir(i){if(!EST)return;EST_SEL=i;marcarCol('ch-cir',i);const{A,real,prog}=EST;
+  document.getElementById('det-cir').innerHTML=`<b>${MESES[i]} ${A}</b> · <b>${real[i]}</b> realizada${real[i]===1?'':'s'}${prog[i]?` · <b>${prog[i]}</b> programada${prog[i]===1?'':'s'}`:''}`}
+
 // ── KPIs ──
 function actualizarKPIs(){
   const pacs=DB.get('pacientes'),cirs=DB.get('cirugias').filter(c=>!c.historial),movs=DB.get('movimientos'),brokers=DB.get('brokers'),tareas=DB.get('tareas');
-  const ing=movs.filter(m=>m.tipo==='ingreso').reduce((s,m)=>s+m.monto,0);
+  const ing=movs.filter(cobrado).reduce((s,m)=>s+m.monto,0);
   const gst=movs.filter(m=>m.tipo==='gasto').reduce((s,m)=>s+m.monto,0);
+  // Cobros vencidos: alerta en Inicio y contador en el menú
+  const dl=cfgAuto().dias,venc=movs.filter(m=>m.tipo==='ingreso'&&m.pend&&diasDesde(m.fecha)>=dl);
+  const bc=document.getElementById('badge-cobros');bc.textContent=venc.length;bc.style.display=venc.length?'':'none';
+  document.getElementById('alerta-cobro').innerHTML=venc.length?`<div class="alerta" onclick="navTo('honorarios','Honorarios')"><b>${venc.length} cobro${venc.length>1?'s':''} con más de ${dl} días sin pagar</b><span>${fmt(venc.reduce((s,m)=>s+m.monto,0))} pendiente · Ver cobros →</span></div>`:'';
   document.getElementById('kpi-pac').textContent=pacs.length;
   document.getElementById('kpi-cir').textContent=cirs.length;
   document.getElementById('kpi-ing').textContent=fmt(ing);
@@ -1310,7 +1570,7 @@ function actualizarKPIs(){
 
 // ── CONFIG ──
 function guardarConfig(){
-  DB.setObj('config',{nombre:document.getElementById('cfg-nombre').value,esp:document.getElementById('cfg-esp').value,cedula:document.getElementById('cfg-cedula').value,cedesp:document.getElementById('cfg-cedesp').value,mail:document.getElementById('cfg-mail').value,tel:document.getElementById('cfg-tel').value,t1:document.getElementById('cfg-t1').value,t2:document.getElementById('cfg-t2').value,t3:document.getElementById('cfg-t3').value});
+  DB.setObj('config',{...DB.getObj('config'),nombre:document.getElementById('cfg-nombre').value,esp:document.getElementById('cfg-esp').value,cedula:document.getElementById('cfg-cedula').value,cedesp:document.getElementById('cfg-cedesp').value,mail:document.getElementById('cfg-mail').value,tel:document.getElementById('cfg-tel').value,t1:document.getElementById('cfg-t1').value,t2:document.getElementById('cfg-t2').value,t3:document.getElementById('cfg-t3').value});
   aplicarPerfil();toast('Guardado');
 }
 function cargarConfig(){
@@ -1325,6 +1585,9 @@ function cargarConfig(){
   if(cfg.t1)document.getElementById('cfg-t1').value=cfg.t1;
   if(cfg.t2)document.getElementById('cfg-t2').value=cfg.t2;
   if(cfg.t3)document.getElementById('cfg-t3').value=cfg.t3;
+  document.getElementById('cfg-segpost').value=cfg.segpost??'7, 42, 90';
+  document.getElementById('cfg-diascobro').value=cfg.diascobro||30;
+  actualizarSegDesc();
 }
 
 // ── EXPORTAR / IMPORTAR ──
@@ -1344,7 +1607,7 @@ function limpiarTodo(){Object.keys(localStorage).filter(k=>k.startsWith(PREF)).f
 // ── INIT ──
 function init(){
   setMainBtn('inicio');cargarConfig();actualizarSelects();renderPacientes();buildCal();
-  renderCirugias();renderHonorarios();renderBrokers();renderProveedores();renderMetas();renderTareas();actualizarKPIs();cu();
+  renderCirugias();renderHonorarios();renderBrokers();renderProveedores();renderMetas();renderTareas();actualizarKPIs();cu();cargarBono();
 }
 
 // ── ACCESO (cuentas en Supabase, datos en el dispositivo) ──
